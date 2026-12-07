@@ -8,3 +8,7 @@ overrides:
   "nanoid@>=4.0.0 <5.1.16": "5.1.16"
   "katex@<0.18.2": "0.18.11"
   "lodash-es@<4.18.0": "4.18.1"
+  # Dependabot, 2026-12-06: dompurify through mermaid.
+  "dompurify@<3.5.0": "3.5.0"
+  # Dependabot, 2026-12-07: cross-spawn through cross-env and @excalidraw/excalidraw.
+  "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"

@@ -77,11 +77,34 @@ describe("ocr", () => {
     }
   });
 
+  // Vision only: the second "key" is the "Create key" button, and tesseract reads no button text
+  // (measured 2026-12-07: tesseract found the "Key name" label alone, so nothing was ambiguous).
   it("refuses an ambiguous phrase and names how to choose", async (t) => {
-    if (!backend) return t.skip();
+    if (backend !== "vision") return t.skip();
     await expect(findText(ctx(), "key", {}, { id: "k" })).rejects.toMatchObject({ code: "TARGET_AMBIGUOUS", fix: expect.stringMatching(/nth|within/) });
     const second = await findText(ctx(), "key", { nth: 2 }, { id: "k" });
     expect(second.y).toBeGreaterThan(fixtureBox("create").y - 10);
+  });
+
+  // The same refusal on tesseract, on a word it does read: "keys" appears in three places outside
+  // the buttons, so the ambiguity path keeps coverage where Vision is absent.
+  it("refuses an ambiguous phrase with the tesseract backend too", async (t) => {
+    const prev = process.env.SCREENSHOT_CALLOUTS_OCR;
+    process.env.SCREENSHOT_CALLOUTS_OCR = "tesseract";
+    try {
+      if ((await availableBackend()) !== "tesseract") return t.skip();
+      const c = { ...ctx(), cache: {} };
+      const err = await findText(c, "keys", {}, { id: "k" }).catch((e) => e);
+      expect(err).toMatchObject({ code: "TARGET_AMBIGUOUS", fix: expect.stringMatching(/nth|within/) });
+      expect(err.candidates.length).toBeGreaterThan(1);
+      const first = await findText(c, "keys", { nth: 1 }, { id: "k" });
+      const second = await findText(c, "keys", { nth: 2 }, { id: "k" });
+      expect([second.x, second.y]).not.toEqual([first.x, first.y]);
+      await expect(findText(c, "keys", { nth: err.candidates.length + 1 }, { id: "k" })).rejects.toMatchObject({ code: "TARGET_MISSING" });
+    } finally {
+      if (prev === undefined) delete process.env.SCREENSHOT_CALLOUTS_OCR;
+      else process.env.SCREENSHOT_CALLOUTS_OCR = prev;
+    }
   });
 
   it("finds a secret by pattern without the spec ever holding it", async (t) => {
