@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "description": "Annotate screenshots with measured targets, safe redaction, constraint label placement, clean or rough.js sketch styles, and an editable Excalidraw export.",
-  "packageManager": "pnpm@12.5.1",
+  "packageManager": "pnpm@12.10.0",
   "engines": {
     "node": "^22.12.0 || >=24.0.0"
   },

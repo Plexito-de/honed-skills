@@ -12,3 +12,7 @@ overrides:
   "dompurify@<3.5.0": "3.5.0"
   # Dependabot, 2026-12-07: cross-spawn through cross-env and @excalidraw/excalidraw.
   "cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
+  # Dependabot #52, 2026-12-16: vite through vitest, network-exposed dev server RCE (GHSA-p4f5-76q4-ffq7).
+  "vite@>=8.3.0 <8.3.7": "8.3.7"
+  # 2026-12-23: es-toolkit through mermaid (GHSA-mc5p-3gj7-h877).
+  "es-toolkit@>=1.26.0 <1.53.1": "1.53.1"
